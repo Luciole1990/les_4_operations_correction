@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correction - Les 4 Opérations CAP AEPE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .addition { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .soustraction { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .multiplication { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .division { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333 !important; }
+
+        .correction-card {
+            background: #f8f9fa;
+            border-left: 5px solid;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .correction-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .addition-card { border-color: #43e97b; }
+        .soustraction-card { border-color: #fa709a; }
+        .multiplication-card { border-color: #30cfd0; }
+        .division-card { border-color: #a8edea; }
+
+        .question-number {
+            display: inline-block;
+            background: #56ab2f;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .explanation {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 2px solid #e9ecef;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .explanation-title::before {
+            content: "💡";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .explanation-text {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .operation {
+            background: #e7f3ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 10px 0;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .answer {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .btn-retour {
+            margin-top: 15px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .btn-retour:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-pdf {
+            margin-top: 15px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(86, 171, 47, 0.4);
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(86, 171, 47, 0.6);
+        }
+
+        .btn-pdf:active {
+            transform: translateY(-1px);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .correction-card {
+                page-break-inside: avoid;
+            }
+            .btn-retour, .btn-pdf {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✅ Correction des Exercices</h1>
+            <p>CAP Accompagnant Éducatif Petite Enfance</p>
+        </header>
+
+        <div class="content">
+            <!-- ADDITION -->
+            <div class="section">
+                <div class="section-title addition">
+                    <span class="icon">➕</span>Addition
+                </div>
+
+                <div class="correction-card addition-card">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        Tu prépares 12 serviettes pour les petits, 18 pour les moyens et 14 pour les grands. Combien de serviettes en tout ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Pour trouver le nombre total de serviettes, je dois additionner les serviettes de chaque groupe.
+                        </div>
+                        <div class="operation">12 + 18 + 14 = 44</div>
+                        <div class="answer">Réponse : 44 serviettes</div>
+                    </div>
+                </div>
+
+                <div class="correction-card addition-card">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        Sur une journée, tu fais 4 changes le matin et 7 l'après-midi. Combien de changes au total ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je dois additionner les changes du matin et de l'après-midi.
+                        </div>
+                        <div class="operation">4 + 7 = 11</div>
+                        <div class="answer">Réponse : 11 changes</div>
+                    </div>
+                </div>
+
+                <div class="correction-card addition-card">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        Lundi à vendredi : 13, 15, 14, 12 et 16 enfants présents. Combien d'enfants accueillis au total sur la semaine ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je dois additionner tous les enfants présents chaque jour de la semaine.
+                        </div>
+                        <div class="operation">13 + 15 + 14 + 12 + 16 = 70</div>
+                        <div class="answer">Réponse : 70 enfants au total sur la semaine</div>
+                    </div>
+                </div>
+
+                <div class="correction-card addition-card">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        Pour le goûter, tu sors 9 yaourts, 12 compotes et 8 fromages blancs. Combien de produits laitiers au total ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je dois additionner tous les produits laitiers (yaourts + compotes + fromages blancs).
+                        </div>
+                        <div class="operation">9 + 12 + 8 = 29</div>
+                        <div class="answer">Réponse : 29 produits laitiers</div>
+                    </div>
+                </div>
+
+                <div class="correction-card addition-card">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        Le matin, 8 enfants arrivent entre 7h et 8h, puis 11 entre 8h et 9h, et encore 6 entre 9h et 10h. Combien d'enfants sont arrivés en tout ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je dois additionner les enfants arrivés à chaque tranche horaire.
+                        </div>
+                        <div class="operation">8 + 11 + 6 = 25</div>
+                        <div class="answer">Réponse : 25 enfants</div>
+                    </div>
+                </div>
+
+                <div class="correction-card addition-card">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        Dans le placard, tu comptes 17 bavoirs propres, 23 bodies et 19 pyjamas. Combien de vêtements en tout ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je dois additionner tous les types de vêtements.
+                        </div>
+                        <div class="operation">17 + 23 + 19 = 59</div>
+                        <div class="answer">Réponse : 59 vêtements</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOUSTRACTION -->
+            <div class="section">
+                <div class="section-title soustraction">
+                    <span class="icon">➖</span>Soustraction
+                </div>
+
+                <div class="correction-card soustraction-card">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        Tu avais 36 couches dans le placard. Tu en as utilisé 19 aujourd'hui. Combien en reste-t-il ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je pars du nombre de couches au départ et je retire celles que j'ai utilisées.
+                        </div>
+                        <div class="operation">36 - 19 = 17</div>
+                        <div class="answer">Réponse : 17 couches</div>
+                    </div>
+                </div>
+
+                <div class="correction-card soustraction-card">
+                    <div class="question-text">
+                        <span class="question-number">8</span>
+                        Une boîte de compote contient 24 pots. Tu en as distribué 17 au goûter. Combien en reste-t-il ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je pars du nombre total de pots et je retire ceux qui ont été distribués.
+                        </div>
+                        <div class="operation">24 - 17 = 7</div>
+                        <div class="answer">Réponse : 7 pots de compote</div>
+                    </div>
+                </div>
+
+                <div class="correction-card soustraction-card">
+                    <div class="question-text">
+                        <span class="question-number">9</span>
+                        15 enfants étaient inscrits aujourd'hui, mais 3 sont absents. Combien d'enfants sont présents ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je pars du nombre d'enfants inscrits et je retire les absents pour trouver les présents.
+                        </div>
+                        <div class="operation">15 - 3 = 12</div>
+                        <div class="answer">Réponse : 12 enfants présents</div>
+                    </div>
+                </div>
+
+                <div class="correction-card soustraction-card">
+                    <div class="question-text">
+                        <span class="question-number">10</span>
+                        Tu as préparé 45 gobelets pour la journée. Les enfants en ont utilisé 28. Combien de gobelets reste-t-il à ranger ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je pars du nombre de gobelets préparés et je retire ceux qui ont été utilisés.
+                        </div>
+                        <div class="operation">45 - 28 = 17</div>
+                        <div class="answer">Réponse : 17 gobelets</div>
+                    </div>
+                </div>
+
+                <div class="correction-card soustraction-card">
+                    <div class="question-text">
+                        <span class="question-number">11</span>
+                        Il y avait 52 jeux dans la salle d'activités. 14 sont au nettoyage. Combien de jeux sont disponibles pour les enfants ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je pars du nombre total de jeux et je retire ceux qui sont au nettoyage.
+                        </div>
+                        <div class="operation">52 - 14 = 38</div>
+                        <div class="answer">Réponse : 38 jeux disponibles</div>
+                    </div>
+                </div>
+
+                <div class="correction-card soustraction-card">
+                    <div class="question-text">
+                        <span class="question-number">12</span>
+                        Tu avais commandé 68 dosettes de lait infantile. Il t'en reste 23 après cette semaine. Combien en as-tu utilisées ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je pars du nombre de dosettes commandées et je retire celles qui restent pour trouver celles utilisées.
+                        </div>
+                        <div class="operation">68 - 23 = 45</div>
+                        <div class="answer">Réponse : 45 dosettes utilisées</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MULTIPLICATION -->
+            <div class="section">
+                <div class="section-title multiplication">
+                    <span class="icon">✖️</span>Multiplication
+                </div>
+
+                <div class="correction-card multiplication-card">
+                    <div class="question-text">
+                        <span class="question-number">13</span>
+                        Tu as 5 boîtes de lingettes de 72 unités chacune. Combien de lingettes as-tu au total ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Chaque boîte contient 72 lingettes et j'ai 5 boîtes. Je dois multiplier le nombre de lingettes par boîte par le nombre de boîtes.
+                        </div>
+                        <div class="operation">5 × 72 = 360</div>
+                        <div class="answer">Réponse : 360 lingettes</div>
+                    </div>
+                </div>
+
+                <div class="correction-card multiplication-card">
+                    <div class="question-text">
+                        <span class="question-number">14</span>
+                        Tu as 8 biberons de 210 ml et 5 biberons de 150 ml. Quelle quantité totale de lait as-tu préparée ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            D'abord, je calcule la quantité de lait dans les biberons de 210 ml, puis dans ceux de 150 ml. Ensuite, j'additionne les deux quantités.
+                        </div>
+                        <div class="operation">
+                            8 × 210 = 1 680 ml<br>
+                            5 × 150 = 750 ml<br>
+                            1 680 + 750 = 2 430 ml
+                        </div>
+                        <div class="answer">Réponse : 2 430 ml (ou 2,43 litres)</div>
+                    </div>
+                </div>
+
+                <div class="correction-card multiplication-card">
+                    <div class="question-text">
+                        <span class="question-number">15</span>
+                        Chaque enfant boit 3 verres d'eau par jour. Il y a 12 enfants présents. Combien de verres d'eau au total ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Chaque enfant boit 3 verres et il y a 12 enfants. Je multiplie le nombre de verres par enfant par le nombre d'enfants.
+                        </div>
+                        <div class="operation">12 × 3 = 36</div>
+                        <div class="answer">Réponse : 36 verres d'eau</div>
+                    </div>
+                </div>
+
+                <div class="correction-card multiplication-card">
+                    <div class="question-text">
+                        <span class="question-number">16</span>
+                        Tu prépares 4 tables avec 6 chaises chacune pour l'activité. Combien de chaises au total ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Chaque table a 6 chaises et j'ai 4 tables. Je multiplie le nombre de chaises par table par le nombre de tables.
+                        </div>
+                        <div class="operation">4 × 6 = 24</div>
+                        <div class="answer">Réponse : 24 chaises</div>
+                    </div>
+                </div>
+
+                <div class="correction-card multiplication-card">
+                    <div class="question-text">
+                        <span class="question-number">17</span>
+                        Chaque enfant mange 2 biscuits au goûter. Il y a 18 enfants. Combien de biscuits faut-il prévoir ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Chaque enfant mange 2 biscuits et il y a 18 enfants. Je multiplie le nombre de biscuits par enfant par le nombre d'enfants.
+                        </div>
+                        <div class="operation">18 × 2 = 36</div>
+                        <div class="answer">Réponse : 36 biscuits</div>
+                    </div>
+                </div>
+
+                <div class="correction-card multiplication-card">
+                    <div class="question-text">
+                        <span class="question-number">18</span>
+                        Une boîte de pots de purée contient 12 pots. Tu achètes 6 boîtes. Combien de pots de purée as-tu ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Chaque boîte contient 12 pots et j'ai 6 boîtes. Je multiplie le nombre de pots par boîte par le nombre de boîtes.
+                        </div>
+                        <div class="operation">6 × 12 = 72</div>
+                        <div class="answer">Réponse : 72 pots de purée</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIVISION -->
+            <div class="section">
+                <div class="section-title division">
+                    <span class="icon">➗</span>Division
+                </div>
+
+                <div class="correction-card division-card">
+                    <div class="question-text">
+                        <span class="question-number">19</span>
+                        Tu dois partager 24 jouets entre 4 groupes d'enfants. Combien de jouets par groupe ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            J'ai 24 jouets à répartir équitablement entre 4 groupes. Je divise le nombre total de jouets par le nombre de groupes.
+                        </div>
+                        <div class="operation">24 ÷ 4 = 6</div>
+                        <div class="answer">Réponse : 6 jouets par groupe</div>
+                    </div>
+                </div>
+
+                <div class="correction-card division-card">
+                    <div class="question-text">
+                        <span class="question-number">20</span>
+                        Tu as 35 feuilles de dessin à répartir équitablement entre 5 enfants. Combien de feuilles chacun ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            J'ai 35 feuilles à partager entre 5 enfants. Je divise le nombre de feuilles par le nombre d'enfants.
+                        </div>
+                        <div class="operation">35 ÷ 5 = 7</div>
+                        <div class="answer">Réponse : 7 feuilles par enfant</div>
+                    </div>
+                </div>
+
+                <div class="correction-card division-card">
+                    <div class="question-text">
+                        <span class="question-number">21</span>
+                        48 gommettes doivent être partagées équitablement entre 6 enfants. Combien de gommettes par enfant ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            J'ai 48 gommettes à partager entre 6 enfants. Je divise le nombre de gommettes par le nombre d'enfants.
+                        </div>
+                        <div class="operation">48 ÷ 6 = 8</div>
+                        <div class="answer">Réponse : 8 gommettes par enfant</div>
+                    </div>
+                </div>
+
+                <div class="correction-card division-card">
+                    <div class="question-text">
+                        <span class="question-number">22</span>
+                        Tu dois ranger 56 albums jeunesse sur 8 étagères. Combien de livres par étagère ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            J'ai 56 albums à répartir sur 8 étagères. Je divise le nombre de livres par le nombre d'étagères.
+                        </div>
+                        <div class="operation">56 ÷ 8 = 7</div>
+                        <div class="answer">Réponse : 7 livres par étagère</div>
+                    </div>
+                </div>
+
+                <div class="correction-card division-card">
+                    <div class="question-text">
+                        <span class="question-number">23</span>
+                        Tu as 42 perles à partager équitablement entre 7 enfants pour une activité manuelle. Combien de perles chacun ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            J'ai 42 perles à partager entre 7 enfants. Je divise le nombre de perles par le nombre d'enfants.
+                        </div>
+                        <div class="operation">42 ÷ 7 = 6</div>
+                        <div class="answer">Réponse : 6 perles par enfant</div>
+                    </div>
+                </div>
+
+                <div class="correction-card division-card">
+                    <div class="question-text">
+                        <span class="question-number">24</span>
+                        Tu dois répartir 63 dosettes de lait en poudre dans 9 boîtes individuelles. Combien de dosettes par boîte ?
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            J'ai 63 dosettes à répartir dans 9 boîtes. Je divise le nombre de dosettes par le nombre de boîtes.
+                        </div>
+                        <div class="operation">63 ÷ 9 = 7</div>
+                        <div class="answer">Réponse : 7 dosettes par boîte</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🎉 Bravo d'avoir terminé tous les exercices !</p>
+            <p>N'hésite pas à revenir sur les explications si tu as besoin.</p>
+            <button onclick="window.print()" class="btn-pdf">📄 Télécharger en PDF</button>
+            <button onclick="window.location.href='https://luciole1990.github.io/les_4_operations'" class="btn-retour">← Retour aux exercices</button>
+        </footer>
+    </div>
+</body>
+</html>
